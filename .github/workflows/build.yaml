@@ -19,8 +19,8 @@ jobs:
       run-techdocs-ci: ${{ steps.changes.outputs.techdocs == 'true' || steps.changes.outputs.workflows == 'true' || github.event_name == 'workflow_dispatch' }}
       validate-policy-bot-config: ${{ steps.changes.outputs.policy-bot == 'true' }}
     steps:
-    - uses: actions/checkout@v7
-    - uses: dorny/paths-filter@7b450fff21473bca461d4b92ce414b9d0420d706   # v4
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
       id: changes
       with:
         list-files: json
@@ -33,7 +33,7 @@ jobs:
     name: Validate policy-bot configuration
     needs: setup
     if: needs.setup.outputs.validate-policy-bot-config == 'true'
-    uses: coopnorge/github-workflow-policy-bot-config-validation/.github/workflows/policy-bot-config-validation.yaml@v0
+    uses: coopnorge/github-workflow-policy-bot-config-validation/.github/workflows/policy-bot-config-validation.yaml@v0.1.7
     permissions:
       contents: read
     secrets:
@@ -67,7 +67,7 @@ jobs:
       packages: read
       pull-requests: read
     name: TechDocs
-    uses: coopnorge/github-workflow-techdocs/.github/workflows/techdocs.yaml@v0
+    uses: coopnorge/github-workflow-techdocs/.github/workflows/techdocs.yaml@v0.6.1
 
   build:
     if: failure() || cancelled()
