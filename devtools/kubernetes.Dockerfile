@@ -1,2 +1,2 @@
 # Do not remove, used by pallet validation
-FROM ghcr.io/coopnorge/engineering-docker-images/e0/devtools-kubernetes-v1beta1:latest@sha256:01493c6ee62ba139052673ebdfde18e91ccb5e9642762039e5d5fe72744a93e5
+FROM ghcr.io/coopnorge/engineering-docker-images/e0/devtools-kubernetes-v1beta1:latest@sha256:cef1871db62f341c8dfae7e1a0ead8abe91ca3b428f4c225ec2093a067f60f74
